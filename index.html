@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect - College community portal">
+  <title>CampusConnect | College Community Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Connect</span><small>YOUR CAMPUS, CONNECTED</small></span></a>
+    <nav class="desktop-nav"><a href="#home">Home</a><a href="#features">Features</a><a href="#notices">Notices</a></nav>
+    <div class="top-actions"><button class="btn btn-ghost" id="navStudentLogin">Student Login</button><button class="btn btn-primary" id="navAdminLogin">Admin Login <span>↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> THE COMMUNITY PLATFORM FOR YOUR CAMPUS</div>
+        <h1>Make campus life<br>work <span class="gradient-text">better together.</span></h1>
+        <p class="hero-text">A single space for students to raise concerns, stay informed, and connect with the people who make your college community better.</p>
+        <div class="hero-buttons"><button class="btn btn-primary btn-large" id="heroStudent">Get started <span>→</span></button><a class="btn btn-glass btn-large" href="#features">Explore features</a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i> S </i><i> A </i><i> K </i><i> + </i></div><span>One campus. One connected community.</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="dashboard-preview glass-card">
+          <div class="preview-head"><div><span class="tiny-label">CAMPUS OVERVIEW</span><h3>Good morning, student 👋</h3></div><span class="status-dot">● Live preview</span></div>
+          <div class="preview-stats"><div class="mini-stat"><span>My requests</span><strong>04</strong><small>Across campus</small></div><div class="mini-stat"><span>Resolved</span><strong class="green">03</strong><small>Looking good</small></div></div>
+          <div class="preview-notice"><div class="notice-icon">✦</div><div><b>Campus announcement</b><p>Stay updated with the latest college notices.</p></div><span>↗</span></div>
+          <div class="preview-ticket"><div class="ticket-top"><b>Recent request</b><span class="pill pill-warn">In progress</span></div><p>Library study area maintenance</p><div class="ticket-line"><span></span></div><small>Submitted recently · Facilities</small></div>
+        </div>
+        <div class="floating-chip chip-top">✦ &nbsp; One community</div><div class="floating-chip chip-bottom">✓ &nbsp; Stay in the loop</div>
+        <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      </div>
+    </section>
+
+    <section class="trust-strip section-wrap"><span>BUILT FOR A BETTER CAMPUS EXPERIENCE</span><div><b>Student-first</b><b>•</b><b>Simple workflows</b><b>•</b><b>Real-time updates</b></div></section>
+
+    <section class="features section-wrap" id="features">
+      <div class="section-heading"><div class="eyebrow">EVERYTHING IN ONE PLACE</div><h2>A smarter way to be<br><span class="gradient-text">part of campus.</span></h2><p>CampusConnect brings the everyday essentials of college community life into one easy-to-use portal.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon icon-blue">↗</div><h3>Raise a concern</h3><p>Share campus issues and requests with the right people. Add a category and track what happens next.</p><span class="feature-number">01</span></article>
+        <article class="feature-card"><div class="feature-icon icon-purple">◎</div><h3>Track progress</h3><p>See whether your request is pending, being handled, or resolved with clear status updates.</p><span class="feature-number">02</span></article>
+        <article class="feature-card"><div class="feature-icon icon-orange">✦</div><h3>Stay informed</h3><p>Find important announcements and community updates in one central notice board.</p><span class="feature-number">03</span></article>
+      </div>
+    </section>
+
+    <section class="notices-section section-wrap" id="notices">
+      <div class="notice-heading"><div><div class="eyebrow">CAMPUS BULLETIN</div><h2>What's happening <span class="gradient-text">on campus?</span></h2></div><span class="live-label"><i></i> LIVE UPDATES</span></div>
+      <div id="publicNotices" class="public-notices"><div class="empty-state">Connect Firebase to load college announcements.</div></div>
+    </section>
+
+    <section class="cta-section section-wrap"><div><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Let's make campus<br>better, <span class="gradient-text">together.</span></h2><p>Sign in to share a concern or see what's new in your college community.</p></div><button class="btn btn-light btn-large" id="ctaLogin">Enter CampusConnect →</button></section>
+  </main>
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Connect</span><small>YOUR CAMPUS, CONNECTED</small></span></a><span>© <span id="year"></span> CampusConnect. College community portal.</span><a href="#home">Back to top ↑</a></footer>
+
+  <!-- Authentication modal -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
+      <div class="modal-brand"><span class="brand-mark">C</span></div>
+      <div class="eyebrow" id="authEyebrow">WELCOME TO CAMPUSCONNECT</div><h2 id="authTitle">Student sign in</h2><p class="modal-subtitle" id="authSubtitle">Sign in to access your campus community.</p>
+      <div class="auth-tabs" id="authTabs"><button class="active" data-mode="login">Sign in</button><button data-mode="register">Create account</button></div>
+      <form id="authForm">
+        <label id="nameField" class="hidden">Full name<input id="authName" type="text" placeholder="Your full name" autocomplete="name"></label>
+        <label>Email address<input id="authEmail" type="email" placeholder="you@college.edu" required autocomplete="email"></label>
+        <label>Password<input id="authPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password"></label>
+        <button class="btn btn-primary btn-full" id="authSubmit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <p class="auth-message" id="authMessage" role="status"></p>
+      <p class="security-note">🔒 Secure sign-in powered by Firebase Authentication</p>
+    </div>
+  </div>
+
+  <!-- App dashboard -->
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="#"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Connect</span><small>COMMUNITY PORTAL</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="side-link active" data-view="overview"><span>⌂</span> Overview</button>
+      <button class="side-link" data-view="requests" id="requestsNav"><span>▤</span> My requests</button>
+      <button class="side-link" data-view="announcements"><span>✦</span> Announcements</button>
+      <button class="side-link admin-only hidden" data-view="manage"><span>◈</span> Manage requests</button>
+      <button class="side-link admin-only hidden" data-view="publish"><span>＋</span> Publish notice</button>
+      <div class="sidebar-bottom"><div class="user-mini"><div class="user-avatar" id="userAvatar">S</div><div><b id="sidebarName">Student</b><small id="sidebarRole">Student account</small></div></div><button class="side-link signout" id="signOut"><span>↪</span> Sign out</button></div>
+    </aside>
+    <section class="app-main">
+      <header class="app-topbar"><button class="mobile-back" id="mobileMenu">☰</button><div><span class="tiny-label">CAMPUSCONNECT / <span id="breadcrumb">OVERVIEW</span></span><h2 id="pageHeading">Your campus overview</h2></div><div class="top-user"><span class="status-dot">● Connected</span><div class="user-avatar small-avatar" id="topAvatar">S</div></div></header>
+      <div class="app-content">
+        <section class="view active" id="view-overview">
+          <div class="welcome-banner"><div><span class="tiny-label">YOUR COMMUNITY SPACE</span><h2 id="welcomeTitle">Welcome back!</h2><p>Here’s what’s happening in your campus community.</p></div><div class="welcome-art">✦</div></div>
+          <div class="stat-grid">
+            <div class="stat-card"><span id="statOneLabel">My requests</span><strong id="statOne">—</strong><small>Submitted by you</small></div>
+            <div class="stat-card"><span id="statTwoLabel">Resolved</span><strong id="statTwo">—</strong><small>Successfully completed</small></div>
+            <div class="stat-card"><span id="statThreeLabel">In progress</span><strong id="statThree">—</strong><small>Being looked into</small></div>
+            <div class="stat-card"><span id="statFourLabel">Announcements</span><strong id="statFour">—</strong><small>Campus updates</small></div>
+          </div>
+          <div class="content-grid"><div class="panel"><div class="panel-heading"><div><span class="tiny-label">ACTIVITY</span><h3 id="activityTitle">Your recent requests</h3></div><button class="text-button" data-goto="requests">View all →</button></div><div id="recentRequests" class="request-list"><div class="empty-state">Loading requests…</div></div></div><div class="panel"><div class="panel-heading"><div><span class="tiny-label">CAMPUS BULLETIN</span><h3>Latest announcements</h3></div></div><div id="recentAnnouncements" class="announcement-list"><div class="empty-state">Loading notices…</div></div></div></div>
+          <div class="quick-action" id="quickAction"><div><b>Have something to share?</b><p>Tell your college team about an issue or suggestion.</p></div><button class="btn btn-primary" data-goto="requests">Submit a request +</button></div>
+        </section>
+        <section class="view" id="view-requests">
+          <div class="view-toolbar"><div><span class="tiny-label">COMMUNITY FEEDBACK</span><h2 id="requestsHeading">My requests</h2><p>Submit an issue and follow its progress.</p></div><button class="btn btn-primary student-only" id="openRequestForm">＋ New request</button></div>
+          <div class="panel form-panel hidden" id="requestFormPanel"><div class="panel-heading"><h3>Submit a campus request</h3><button class="icon-button" id="closeRequestForm">×</button></div>
+            <form id="requestForm" class="request-form">
+              <label>Request title<input id="requestTitle" maxlength="100" required placeholder="Briefly describe the issue"></label>
+              <div class="form-row"><label>Category<select id="requestCategory" required><option value="">Choose a category</option><option>Facilities</option><option>Academics</option><option>Library</option><option>IT Support</option><option>Events</option><option>Transport</option><option>Other</option></select></label><label>Priority<select id="requestPriority"><option>Normal</option><option>High</option><option>Low</option></select></label></div>
+              <label>Description<textarea id="requestDescription" rows="4" maxlength="1200" required placeholder="Add details that will help the college team understand…"></textarea></label>
+              <button class="btn btn-primary" type="submit" id="requestSubmit">Send request →</button><p class="form-message" id="requestMessage"></p>
+            </form>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><span class="tiny-label">REQUEST HISTORY</span><h3>All requests</h3></div><select class="filter-select" id="requestFilter"><option value="all">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div><div id="allRequests" class="request-list"><div class="empty-state">Loading…</div></div></div>
+        </section>
+        <section class="view" id="view-announcements"><div class="view-toolbar"><div><span class="tiny-label">STAY IN THE LOOP</span><h2>Announcements</h2><p>Updates shared by your college administration.</p></div></div><div id="allAnnouncements" class="notice-grid"><div class="empty-state">Loading notices…</div></div></section>
+        <section class="view admin-only hidden" id="view-manage"><div class="view-toolbar"><div><span class="tiny-label">ADMIN WORKSPACE</span><h2>Manage requests</h2><p>Review student submissions and update their status.</p></div><select class="filter-select" id="adminFilter"><option value="all">All requests</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div><div class="panel"><div id="manageRequests" class="request-list"><div class="empty-state">Loading…</div></div></div></section>
+        <section class="view admin-only hidden" id="view-publish"><div class="view-toolbar"><div><span class="tiny-label">ADMIN WORKSPACE</span><h2>Publish a notice</h2><p>Share an announcement with the campus community.</p></div></div><div class="panel publish-panel"><form id="noticeForm" class="request-form"><label>Announcement title<input id="noticeTitle" maxlength="100" required placeholder="e.g. Annual sports meet registration"></label><label>Category<select id="noticeCategory"><option>General</option><option>Academic</option><option>Events</option><option>Urgent</option></select></label><label>Announcement details<textarea id="noticeBody" rows="5" maxlength="1500" required placeholder="Write the announcement…"></textarea></label><button class="btn btn-primary" type="submit" id="noticeSubmit">Publish announcement →</button><p class="form-message" id="noticeMessage"></p></form></div></section>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
